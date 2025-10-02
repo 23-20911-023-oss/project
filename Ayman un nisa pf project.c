@@ -186,4 +186,5 @@ void addDoctor()
     printf("\n -----------Doctor Record Added Successfully------------");
     fwrite(&d, sizeof(d), 1, fp);
     fclose(fp);
+
 }
