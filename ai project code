@@ -1,0 +1,69 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Fri Jan 10 11:42:57 2025
+
+@author: hp
+"""
+
+#for GREEN & BLACK light
+
+import random
+import time
+
+# Constants for states
+GREEN = "GREEN"
+BLACK = "BLACK"  # Changed from RED to BLACK
+
+# Define the traffic signal class
+class TrafficSignal:
+    def __init__(self, direction):  # Corrected __init__ method
+        self.direction = direction
+        self.state = BLACK  # Initial state is BLACK
+        self.car_queue = 0  # Number of cars waiting
+
+    # Simulate car arrivals
+    def simulate_traffic(self):
+        self.car_queue = random.randint(0, 10)  # Random number of cars waiting (0 to 10 cars)
+
+    # Decide the state of the signal based on the traffic flow
+    def decide_signal_state(self):
+        if self.car_queue > 5:  # If there are more than 5 cars, turn GREEN
+            self.state = GREEN
+        else:
+            self.state = BLACK
+
+    # Display the current signal state
+    def display_signal_state(self):
+        print(f"{self.direction} signal is {self.state}. Cars waiting: {self.car_queue}")
+
+# Simulate traffic signals
+class TrafficSystem:
+    def __init__(self):  # Corrected __init__ method
+        # Create two traffic signals for two directions
+        self.ns_signal = TrafficSignal("North-South")
+        self.ew_signal = TrafficSignal("East-West")
+
+    # Simulate the system for a number of cycles
+    def simulate_traffic_system(self, cycles):
+        for cycle in range(cycles):
+            print(f"\nCycle {cycle + 1}:")
+            # Simulate the traffic for both signals
+            self.ns_signal.simulate_traffic()
+            self.ew_signal.simulate_traffic()
+
+            # Decide the state based on traffic conditions
+            self.ns_signal.decide_signal_state()
+            self.ew_signal.decide_signal_state()
+
+            # Display the state of each signal
+            self.ns_signal.display_signal_state()
+            self.ew_signal.display_signal_state()
+
+            # Simulate the duration of the traffic light cycle (time delay for simulation)
+            time.sleep(2)
+
+# Run the simulation
+if __name__ == "__main__":  # Corrected __name__ and __main__
+    print("Starting Traffic Signal System Simulation using AI...\n")
+    traffic_system = TrafficSystem()
+    traffic_system.simulate_traffic_system(cycles=5)
